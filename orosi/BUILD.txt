@@ -1,0 +1,9 @@
+orosi_mesa_wgl.dll amd64 - Orosi-Mesa WGL ICD (llvmpipe + softpipe)
+Mesa: mesa-26.3.1 fec8830e9c94b1d67f3d8469467d5529fb2978cd (upstream, 0 patches)
+LLVM: 23.1.7 6532c21545b74e8dbc62183785d397da73e2442e (static, X86 only, no RTTI)
+mingw-w64: v14.0.0 9b3dd0125792fe94d16cacdc596dbd42fca1b369 (UCRT)
+C++ runtime: LLVM 23.1.7 libc++/libc++abi/libunwind static
+Compiler: LevBE clang 23.1.7 + lld; meson 1.12.1
+meson: -Dplatforms=windows -Dgallium-drivers=llvmpipe,softpipe -Dllvm=enabled -Dshared-llvm=disabled -Dopengl=true -Dgles1=disabled -Dgles2=disabled -Degl=disabled -Dglx=disabled -Dshared-glapi=enabled -Dgallium-wgl-dll-name=orosi_mesa_wgl -Dcpp_rtti=false -Dzlib=disabled -Dzstd=disabled -Dshader-cache=disabled -Dvulkan-drivers= --buildtype=release -Dstrip=true
+Built 2026-12-06 on libernt-srv (Leeway Open Software), receipt: shared/libernt/orosi-mesa/reports/S1-WGL-ICD-amd64-2026-12-06.md
+Registration: HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\OpenGLDrivers\MSOGL Dll=orosi_mesa_wgl.dll Version=2 DriverVersion=1 Flags=1
