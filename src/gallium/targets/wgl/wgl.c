@@ -36,6 +36,7 @@
 
 #include <windows.h>
 
+#include "util/os_misc.h"
 #include "util/u_debug.h"
 #include "stw_winsys.h"
 #include "stw_device.h"
@@ -132,7 +133,8 @@ wgl_screen_create(HDC hDC)
       sw_only ? "" : "zink",
 #endif
 #if defined(GALLIUM_LLVMPIPE)
-      "llvmpipe",
+      /* llvmpipe compiles at run time, softpipe does not */
+      os_dynamic_code_allowed() ? "llvmpipe" : "",
 #endif
 #if defined(GALLIUM_SOFTPIPE)
       "softpipe",

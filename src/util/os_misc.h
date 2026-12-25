@@ -154,6 +154,13 @@ os_unset_option(const char *name)
 }
 
 /*
+ * Whether the process may make executable memory at run time.
+ */
+bool
+os_dynamic_code_allowed(void);
+
+
+/*
  * Get the total amount of physical memory available on the system.
  */
 bool

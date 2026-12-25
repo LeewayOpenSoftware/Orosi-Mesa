@@ -359,6 +359,19 @@ os_set_option(const char *name, const char *value, bool override)
 #endif
 }
 
+
+bool
+os_dynamic_code_allowed(void)
+{
+#if DETECT_OS_WINDOWS
+   PROCESS_MITIGATION_DYNAMIC_CODE_POLICY policy;
+
+   if (GetProcessMitigationPolicy(GetCurrentProcess(), ProcessDynamicCodePolicy, &policy, sizeof(policy)))
+      return !policy.ProhibitDynamicCode;
+#endif
+   return true;
+}
+
 /**
  * Return the size of the total physical memory.
  * \param size returns the size of the total physical memory
