@@ -280,6 +280,7 @@ softpipe_init_screen_caps(struct softpipe_screen *sp_screen)
    caps->fs_coord_pixel_center_integer = true;
    caps->depth_clip_disable = true;
    caps->depth_bounds_test = true;
+   caps->polygon_offset_clamp = true;
    caps->max_stream_output_buffers = PIPE_MAX_SO_BUFFERS;
    caps->max_stream_output_separate_components =
    caps->max_stream_output_interleaved_components = 16*4;
